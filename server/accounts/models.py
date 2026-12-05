@@ -1,65 +1,68 @@
+from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from commons.models import TimestampedModel
-# Create your models here.
 
 
-from django.conf import settings
-from django.db import models
-
-
-class UserProfile(TimestampedModel):
-    user = models.OneToOneField(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name="profile",
-    )
-
-    full_name = models.CharField(
-        max_length=255, 
-    )
-
-    user_email = models.EmailField(
-        max_length=255,
-        unique=True,
-    )
-
+class User(AbstractUser):
+    """
+    Core User model extending AbstractUser.
+    Responsible for identity, authentication, and tenant relationships.
+    """
     firebase_uid = models.CharField(
         max_length=128,
         unique=True,
+        db_index=True,
+        help_text="Unique UID from Firebase Authentication",
+    )
+    email = models.EmailField(
+        max_length=254,
+        unique=True,
+        db_index=True,
+        help_text="Primary email address used for contact and login",
     )
 
-    profile_picture = models.ImageField(
-        upload_to="profile_pictures/",
-        blank=True,
-        null=True,
-    )
-
-    user_phone_number = models.CharField(
-        max_length=13,
-        blank=True,
-        null=True,
-    )
+    # Email is mandatory when creating superusers via CLI
+    REQUIRED_FIELDS = ["email"]
 
     def __str__(self):
-        return self.user.username
+        return self.email or self.username
 
 
-class UserAuthProvider(TimestampedModel):
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
+class UserProfile(TimestampedModel):
+    """
+    Auxiliary presentation metadata.
+    Separated from the auth model to keep User lean.
+    """
+    user = models.OneToOneField(
+        "accounts.User",
         on_delete=models.CASCADE,
-        related_name="auth_providers",
+        related_name="profile",
     )
-
-    provider_name = models.CharField(
-        max_length=50,
+    avatar_url = models.URLField(
+        max_length=500,
+        blank=True,
+        null=True,
+        help_text="Direct URL to avatar image (e.g., from Firebase / Google OAuth photoURL)",
     )
-
-    provider_id = models.CharField(
-        max_length=255,
+    phone_number = models.CharField(
+        max_length=20,
+        blank=True,
+        null=True,
+        help_text="Contact phone number (supports international format with country code)",
+    )
+    bio = models.TextField(
+        blank=True,
+        default="",
+        help_text="Short user biography or headline",
     )
 
     def __str__(self):
-        return f"{self.user.username} - {self.provider_name}"
+        return f"Profile of {self.user.email}"
 
 
+@receiver(post_save, sender=User)
+def create_user_profile(sender, instance, created, **kwargs):
+    if created:
+        UserProfile.objects.create(user=instance)

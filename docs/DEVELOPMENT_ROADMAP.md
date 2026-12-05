@@ -19,24 +19,24 @@ flowchart TD
 
 ## 2. Phase-by-Phase Roadmap
 
-### Phase 1 — Foundation & Infrastructure
+### Phase 1 - Foundation & Infrastructure
 - [x] Configure Python 3.13 virtual environment (`.venv`).
 - [x] Pin dependencies in `requirements.txt` (Django 5.2.18, DRF 3.18.3, psycopg 3.3.6, drf-spectacular 0.30.0).
-- [ ] Establish `.env` configuration for secrets and PostgreSQL settings.
-- [ ] Connect Django to local PostgreSQL database via `psycopg`.
-- [ ] Configure `AUTH_USER_MODEL = 'accounts.User'` in `config/settings.py` before running initial migrations.
+- [x] Establish `.env` configuration for secrets and PostgreSQL settings.
+- [x] Connect Django to local PostgreSQL database via `psycopg`.
+- [x] Configure `AUTH_USER_MODEL = 'accounts.User'` in `config/settings.py` before running initial migrations.
 
 > [!IMPORTANT]
 > **Django Learning Rule:** Always configure `AUTH_USER_MODEL` *before* the first migration is run. Changing the user model mid-project requires dropping the database or intricate manual migration surgeries.
 
 ---
 
-### Phase 2 — Accounts & Firebase Authentication
-- [ ] Implement `User` model inheriting from `AbstractUser` with `firebase_uid` and `email` indexes.
-- [ ] Create initial migration for `accounts` app.
-- [ ] Build custom DRF `FirebaseAuthentication` backend.
-- [ ] Build `/api/accounts/me/` endpoint to return current user profile.
-- [ ] Write automated tests verifying valid token resolution, expired token rejection, and user auto-provisioning.
+### Phase 2 - Accounts & Firebase Authentication
+- [x] Implement `User` model inheriting from `AbstractUser` with `firebase_uid` and `email` indexes.
+- [x] Create initial migration for `accounts` app.
+- [x] Build custom DRF `FirebaseAuthentication` backend.
+- [x] Build `/api/accounts/me/` endpoint to return current user profile.
+- [x] Write automated tests verifying valid token resolution, expired token rejection, and user auto-provisioning.
 
 ---
 

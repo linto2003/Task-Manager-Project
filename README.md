@@ -232,9 +232,9 @@ Explore the comprehensive project documentation in the [`docs/`](./docs/) direct
 ## Development Roadmap
 
 ```
-Phase 1: Foundation (Settings, PostgreSQL, Base Config)          [IN PROGRESS]
-Phase 2: Accounts (Custom User Model, Firebase Token Auth)      [PENDING]
-Phase 3: Organizations (Tenants, Memberships, Teams, Projects)  [PENDING]
+Phase 1: Foundation (Settings, PostgreSQL, Base Config)          [DONE]
+Phase 2: Accounts (Custom User Model, Firebase Token Auth)      [DONE]
+Phase 3: Organizations (Tenants, Memberships, Teams, Projects)  [NEXT]
 Phase 4: Dynamic Permissions (Action Catalog, Scoped Grants)    [PENDING]
 Phase 5: Tasks Engine (Personal vs Project, Task Admin, Assign) [PENDING]
 Phase 6: Workflows Engine (Custom Statuses, Guard Transitions)  [PENDING]
@@ -246,12 +246,12 @@ Phase 8: API Polish & Production Readiness (Docs, Automated Tests) [PENDING]
 
 ## Current Project Status
 
-- **Phase 1 Foundation Underway:**
-  - Django 5.2.18 project initialized in `server/config`.
-  - Virtual environment `.venv` configured with Python 3.13.14.
-  - Dependencies pinned in `server/requirements.txt`.
-  - `accounts` app registered for custom user model implementation.
-  - Architecture and domain documentation codified in `docs/`.
+- **Phase 1 & Phase 2 Complete:**
+  - PostgreSQL (`teamlink_db`) connected via `.env` and `.gitignore` configured.
+  - Custom `User` + `UserProfile` models (with `post_save` signal), initial migrations, and Django Admin set up in `server/accounts/`.
+  - `GET` / `PATCH /api/accounts/me/` endpoint with writable nested profile fields and OpenAPI / Swagger UI (`/api/docs/`) live.
+  - Custom `FirebaseAuthentication` DRF backend implemented with Bearer JWT verification and first-login auto-provisioning.
+  - Automated unit, API, and mocked Firebase auth tests passing (`11/11`).
 
-**Immediate Next Step:** Complete the custom `User` model in `server/accounts/models.py`, configure `AUTH_USER_MODEL = 'accounts.User'` in `settings.py` before applying initial migrations, and establish PostgreSQL database connection.
+**Immediate Next Step:** Start Phase 3 by creating the `organizations` app (`Organization`, `OrganizationMembership`, `Team`, `TeamMembership`, `Project`), row-level tenant query scoping, CRUD APIs, and cross-tenant isolation tests.
 # Task-Manager-Project

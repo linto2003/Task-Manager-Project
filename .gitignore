@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment & secrets
+.env
+server/.env
+server/config/firebase*.json
+*service_account*.json
+
+# Local database
+db.sqlite3
+server/db.sqlite3
+
+# IDE
+.vscode/
+.idea/
+server/secrets/
