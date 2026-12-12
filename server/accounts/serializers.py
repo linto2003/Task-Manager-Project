@@ -1,3 +1,4 @@
+from django.db import transaction
 from rest_framework import serializers
 from .models import User, UserProfile
 
@@ -15,8 +16,9 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["id", "username", "email", "first_name", "last_name", "firebase_uid", "profile"]
-        read_only_fields = ["id", "firebase_uid"]
+        read_only_fields = ["id", "firebase_uid","email", "username"]
 
+    @transaction.atomic
     def update(self, instance, validated_data):
         profile_data = validated_data.pop("profile", None)
         user = super().update(instance, validated_data)
