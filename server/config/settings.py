@@ -30,7 +30,17 @@ INSTALLED_APPS = [
     # Local TeamLink apps
     'commons',
     'accounts',
+    'organisations',
 ]
+
+
+# TeamLink session configuration (seconds)
+
+SESSION_IDLE_TIMEOUT = 15 * 60
+SESSION_MAX_DURATION = 8 * 60 * 60
+SESSION_RECENT_AUTH_WINDOW = 300
+SESSION_CLOCK_SKEW_LEEWAY = 5
+
 
 AUTH_USER_MODEL = 'accounts.User'
 
@@ -91,11 +101,17 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 FIREBASE_CREDENTIALS_PATH = os.environ.get("FIREBASE_CREDENTIALS_PATH", "")
 
+
 REST_FRAMEWORK = {
-    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-        'accounts.authentication.FirebaseAuthentication',
-        'rest_framework.authentication.SessionAuthentication',
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "accounts.authentication.FirebaseAuthentication",
+    ],
+
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+        "accounts.permissions.HasValidSession",
     ],
 }
 

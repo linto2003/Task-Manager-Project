@@ -1,6 +1,6 @@
 from django.db import transaction
 from rest_framework import serializers
-from .models import User, UserProfile
+from .models import User, UserProfile, UserSession
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
@@ -27,3 +27,9 @@ class UserSerializer(serializers.ModelSerializer):
                 setattr(user.profile, attr, value)
             user.profile.save()
         return user
+
+class UserSessionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserSession
+        fields = ["id", "ip_address", "created_at", "last_activity_at", "expires_at", "revoked_at"]
+        read_only_fields = fields
